@@ -109,7 +109,7 @@ details.doc[open] summary{margin-bottom:10px}
 .docin .report{border:1px solid var(--line);border-top:4px solid var(--orange)}
 .gas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 @media (max-width:480px){.gas{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.modes{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--orange);border-radius:8px;overflow:hidden}
+.modes{display:grid;grid-template-columns:1fr 1fr 1fr;border:1.5px solid var(--orange);border-radius:8px;overflow:hidden}
 .modes button{font-family:var(--f-display);font-size:17px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;border:0;background:transparent;color:var(--page-ink);padding:10px 6px;cursor:pointer}
 .modes button[aria-pressed="true"]{background:var(--orange);color:var(--navy)}
 #pmsPart,#raPart{display:flex;flex-direction:column;gap:16px}
@@ -132,6 +132,34 @@ details.doc[open] summary{margin-bottom:10px}
 .hzt small{font-weight:400;color:var(--muted);font-size:12.5px}
 .hzr{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center}
 .hzr select{font-size:14px;padding:7px 8px}
+.raform .note{color:var(--muted)}
+.lbl input,.lbl select,.lbl textarea{font-family:var(--f-body);letter-spacing:0;text-transform:none}
+#meetPart{display:flex;flex-direction:column;gap:14px}
+#meetPart[hidden]{display:none}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mno{font-family:var(--f-display);font-size:24px}
+.attl{display:flex;flex-wrap:wrap;gap:6px 14px}
+.att{display:flex;gap:8px;align-items:flex-start;font-size:14px;cursor:pointer;line-height:1.35}
+.att input{width:18px;height:18px;flex:none;accent-color:var(--orange);margin-top:1px}
+.att.wide{width:100%}
+.hzr2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px}
+.chipr{display:flex;flex-wrap:wrap;gap:6px}
+.tchip{font:inherit;font-size:13.5px;text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer;display:flex;flex-direction:column}
+.tchip small{font-size:11px;color:var(--muted)}
+.tchip.on{border-color:var(--orange);background:var(--orange-soft)}
+.tchip.recent{opacity:.6}
+.tchip.sug{border-color:var(--orange);border-style:dashed}
+details.tpick summary{cursor:pointer;font-weight:600;padding:4px 0}
+.tg{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.tgn{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.topic{border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.tph{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.tph span{font-size:12.5px;color:var(--muted);flex:1;min-width:0}
+.tdel{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--surface);color:var(--over);border-radius:6px;padding:3px 8px;cursor:pointer}
+.act{display:flex;flex-direction:column;gap:6px}.act.off{opacity:.75}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:8px}
+.hrow span{display:flex;flex-direction:column;min-width:0}.hrow small{color:var(--muted);font-size:12px}
+.modes button{font-size:16px}
 .hist{display:flex;flex-direction:column;gap:6px;font-size:13px}
 .hist div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
 .hist b{font-family:var(--f-mono);font-weight:500}
@@ -161,7 +189,7 @@ details.set .note{color:var(--muted)}
     <div><div class="eyebrow" id="eb" lang="en">DG PMS</div><h1 id="h1t">Planlı Bakım</h1></div>
   </header>
   <svg class="waves" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9 C60 2 120 2 180 8 C240 14 300 14 400 6" fill="none" stroke="#F28C28" stroke-width="3.2" stroke-linecap="round"/><path d="M0 18 C70 12 130 12 190 16 C250 20 320 20 400 14" fill="none" stroke="#F28C28" stroke-width="3.2" stroke-linecap="round"/></svg>
-  <div class="modes" id="modes" role="group" aria-label="Bölüm"><button type="button" data-m="pms" aria-pressed="true">Bakım işleri</button><button type="button" data-m="ra" aria-pressed="false">Risk Değerlendirmesi</button></div>
+  <div class="modes" id="modes" role="group" aria-label="Bölüm"><button type="button" data-m="pms" aria-pressed="true">Bakım</button><button type="button" data-m="ra" aria-pressed="false">Risk (RA)</button><button type="button" data-m="meet" aria-pressed="false">Toplantı</button></div>
   <div id="pmsPart">
   <p class="sub" id="today"></p>
   <p class="sub" id="cloudLine"></p>
@@ -175,6 +203,7 @@ details.set .note{color:var(--muted)}
     <div class="acts" id="acts"></div>
     <div class="raform" id="raForm"></div>
   </div>
+  <div id="meetPart" hidden></div>
   <details class="set" id="set">
     <summary>Ayarlar ve yedek</summary>
     <div class="setin">
@@ -681,7 +710,7 @@ $("saveDone").onclick=()=>{if(!cur)return;const d=$("dDate").value;if(!d){toast(
 /* ---------- settings ---------- */
 $("ship").oninput=e=>{S.ship=e.target.value.trim();S.shipU=Date.now();save();renderList()};
 $("bkCopy").onclick=()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));copyText(code,"yedek kodu")};
-$("bkLoad").onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($("bkIn").value.trim()))));if(!o||typeof o.jobs!=="object")throw 0;S=Object.assign({jobs:{},ship:""},o);const nw=Date.now();Object.values(S.jobs).forEach(r=>r.u=nw);S.shipU=nw;save();$("ship").value=S.ship||"";$("bkIn").value="";renderList();toast("Yedek geri yüklendi")}catch(e){toast("Kod okunamadı, tamamını yapıştır")}};
+$("bkLoad").onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($("bkIn").value.trim()))));if(!o||typeof o.jobs!=="object")throw 0;S=Object.assign({jobs:{},ship:"",meet:[]},o);const nw=Date.now();Object.values(S.jobs).forEach(r=>r.u=nw);S.shipU=nw;save();$("ship").value=S.ship||"";$("bkIn").value="";renderList();toast("Yedek geri yüklendi")}catch(e){toast("Kod okunamadı, tamamını yapıştır")}};
 let resetArm=false;$("reset").onclick=()=>{if(!resetArm){resetArm=true;$("reset").textContent="Emin misin? Tekrar bas";setTimeout(()=>{resetArm=false;$("reset").textContent="Excel tarihlerine dön"},4000);return}
   Object.values(S.jobs).forEach(r=>{delete r.last;r.u=Date.now()});save();resetArm=false;$("reset").textContent="Excel tarihlerine dön";renderList();toast("Excel tarihlerine dönüldü (geçmiş korundu)")};
 /* ---------- cloud sync: same Firebase project as SOF, but PMS data lives only in pms/{uid}; separate auth session ("dgpms") ---------- */
@@ -707,6 +736,7 @@ async function push(){const t=await CU.getIdToken();
 function merge(a,b){const out={jobs:{},ship:a.ship||"",shipU:a.shipU||0};
   if((b.shipU||0)>(a.shipU||0)){out.ship=b.ship||"";out.shipU=b.shipU}
   new Set([...Object.keys(a.jobs||{}),...Object.keys(b.jobs||{})]).forEach(n=>{const x=(a.jobs||{})[n],y=(b.jobs||{})[n];out.jobs[n]=!x?y:!y?x:((y.u||0)>(x.u||0)?y:x)});
+  const mm={};[...(a.meet||[]),...(b.meet||[])].forEach(x=>{if(!mm[x.id]||(x.u||0)>(mm[x.id].u||0))mm[x.id]=x});out.meet=Object.values(mm).sort((x,y)=>x.id<y.id?-1:1);
   return out}
 async function syncNow(){if(!CU)return;if(syncing){again=true;return}
   if(!navigator.onLine){cMsg("İnternet yok · kayıtlar bu cihazda, internet gelince eşitlenecek");return}
@@ -906,10 +936,222 @@ $("raForm").addEventListener("input",e=>{const t=e.target,m={r_date:"date",r_loc
   if(m[t.id])rav[m[t.id]]=t.value;else if(t.id==="r_ch")rav.cus.h=t.value;else if(t.id==="r_ce")rav.cus.e=t.value;else if(t.id==="r_cf")rav.cus.f=t.value;else return;
   $("raRep2").textContent=buildRAc(raCtx())});
 $("raForm").addEventListener("click",e=>{if(e.target.id==="r_dl"){if(!rav.date){toast("Önce tarihi seç");return}downloadRAc(raCtx())}if(e.target.id==="r_cp")copyText(buildRAc(raCtx()),"Risk değerlendirmesi")});
-let mode="pms";try{if(store.get("pms_mode")==="ra")mode="ra"}catch(e){}
-function setMode(m){mode=m;store.set("pms_mode",m);$("pmsPart").hidden=m!=="pms";$("raPart").hidden=m!=="ra";
+/* ---------- Safety committee meeting: topic library ----------
+   g: group, n: name [en,tr], p: discussion points, a: suggested actions [en,tr,who], m: months when especially relevant (1-12) */
+const MT_GROUPS={fire:["Fire safety","Yangın güvenliği"],lsa:["Life-saving & emergency","Can kurtarma ve acil durum"],work:["Safe working practices","Emniyetli çalışma"],deck:["Deck & cargo operations","Güverte ve yük operasyonları"],eng:["Engine & electrical","Makine ve elektrik"],nav:["Navigation & bridge","Seyir ve köprüüstü"],env:["Environment (MARPOL)","Çevre (MARPOL)"],health:["Health, welfare & MLC","Sağlık, refah ve MLC"],sec:["Security","Güvenlik (ISPS / siber)"],sms:["SMS & reporting","EYS ve raporlama"]};
+const MT=[
+{k:"fire_prev",g:"fire",n:["Fire prevention and housekeeping","Yangın önleme ve düzen-temizlik"],p:[["Oily rags and combustible waste stored in closed metal bins","Yağlı üstüpü ve yanıcı atıklar kapalı metal kutularda"],["Smoking only in designated areas; cabin smoking rules","Sigara sadece belirlenen yerlerde; kamarada sigara kuralları"],["Use of electrical appliances and extension sockets in cabins","Kamaralarda elektrikli cihaz ve uzatma prizi kullanımı"],["Galley fire risks: deep fat fryer, exhaust hood and filters","Kuzine yangın riskleri: fritöz, davlumbaz ve filtreler"],["Fire doors kept closed, not wedged open","Yangın kapıları kapalı tutulur, takozla açık bırakılmaz"]],a:[["Weekly check of cabins and stores for fire hazards","Kamara ve depoların haftalık yangın riski kontrolü","SO"],["Clean galley exhaust hood and filters","Kuzine davlumbazı ve filtrelerini temizle","CK"],["Remove unauthorised electrical appliances","İzinsiz elektrikli cihazları kaldır","CE"]]},
+{k:"fire_equip",g:"fire",n:["Fire-fighting equipment readiness","Yangınla mücadele ekipmanının hazırlığı"],p:[["Locations of extinguishers, hydrants, fire stations known by all","Söndürücü, musluk ve yangın istasyonlarının yerleri herkesçe biliniyor"],["SCBA cylinders full; fireman's outfits complete","SCBA tüpleri dolu; itfaiyeci donanımları tam"],["Emergency fire pump starting procedure","Acil yangın pompası çalıştırma prosedürü"],["Fixed CO2 system release procedure and evacuation","Sabit CO2 boşaltma prosedürü ve tahliye"]],a:[["Familiarisation walk to fire stations for new crew","Yeni personel için yangın istasyonları tanıtım turu","SO"],["Check SCBA cylinder pressures and recharge","SCBA tüp basınçlarını kontrol et ve doldur","C/O"]]},
+{k:"hot_work",g:"fire",n:["Hot work procedure and permits","Sıcak çalışma prosedürü ve izinleri"],p:[["Hot work only with permit and risk assessment","Sıcak çalışma sadece izin ve risk değerlendirmesiyle"],["Gas testing of adjacent spaces and fire watch","Komşu mahallerin gaz ölçümü ve yangın nöbeti"],["Welding equipment and gas cylinder condition","Kaynak ekipmanı ve gaz tüplerinin durumu"]],a:[["Inspect welding cables, hoses and flashback arrestors","Kaynak kabloları, hortumlar ve geri tepme ventillerini kontrol et","CE"],["Review hot work permits issued this month","Bu ay verilen sıcak çalışma izinlerini gözden geçir","C/O"]]},
+{k:"lsa_ready",g:"lsa",n:["Lifeboat, liferaft and LSA readiness","Filika, can salı ve can kurtarma ekipmanı hazırlığı"],p:[["Lifeboat engine weekly test and battery","Filika motorunun haftalık testi ve aküsü"],["Liferaft HRU and service dates","Can salı HRU ve servis tarihleri"],["Lifejackets and immersion suits: lights, sizes, donning","Can yelekleri ve ısı korumalı elbiseler: ışıklar, bedenler, giyim"],["Muster list updated after crew change","Personel değişimi sonrası görev çizelgesi güncel"]],a:[["Check all lifejacket lights and replace expired batteries","Tüm can yeleği ışıklarını kontrol et, süresi dolan pilleri değiştir","2/O"],["Update muster list and cabin cards","Görev çizelgesini ve kamara kartlarını güncelle","C/O"]]},
+{k:"mob",g:"lsa",n:["Man overboard and rescue","Denize adam düşmesi ve kurtarma"],p:[["Immediate actions: shout, lifebuoy, MOB button","İlk hareketler: bağır, can simidi, MOB butonu"],["Williamson / Anderson / Scharnow turns","Williamson / Anderson / Scharnow dönüşleri"],["Recovery methods with 8 crew on board","8 kişilik ekiple kurtarma yöntemleri"],["Hypothermia treatment","Hipotermi tedavisi"]],a:[["Check MOB lifebuoys, lights and smoke signals","MOB can simitleri, ışık ve duman işaretlerini kontrol et","2/O"],["Practise recovery with rescue sling","Kurtarma askısıyla kurtarma uygulaması yap","C/O"]]},
+{k:"emerg_prep",g:"lsa",n:["Emergency preparedness and drills","Acil durum hazırlığı ve talimler"],p:[["Drill results of the period and lessons learned","Dönemin talim sonuçları ve alınan dersler"],["Roles in the muster list with only 8 crew","8 kişilik ekiple görev çizelgesindeki roller"],["Emergency signals and communication","Acil durum işaretleri ve haberleşme"],["Shipboard Emergency Plan (SOPEP / SMPEP) contacts","Gemi acil durum planı (SOPEP / SMPEP) iletişim bilgileri"]],a:[["Discuss shortcomings found in last drill","Son talimde görülen eksiklikleri görüş","M"],["Plan realistic scenario for next drill","Bir sonraki talim için gerçekçi senaryo planla","C/O"]]},
+{k:"enclosed",g:"work",n:["Enclosed space entry","Kapalı mahal girişi"],p:[["List of enclosed spaces on board","Gemideki kapalı mahaller listesi"],["Permit, ventilation and atmosphere testing","İzin, havalandırma ve atmosfer ölçümü"],["Attendant never enters; rescue plan","Gözcü asla içeri girmez; kurtarma planı"],["Gas detector calibration and bump test","Gaz ölçer kalibrasyonu ve testi"]],a:[["Check gas detector calibration date","Gaz ölçer kalibrasyon tarihini kontrol et","C/O"],["Verify enclosed space signs at entrances","Girişlerdeki kapalı mahal uyarı levhalarını doğrula","SO"]]},
+{k:"height",g:"work",n:["Working aloft and overside","Yüksekte ve borda dışında çalışma"],p:[["Harness inspection and 100% tie-off","Emniyet kemeri kontrolü ve %100 bağlı kalma"],["Permit and standby person","İzin ve bekleme kişisi"],["Weather and vessel motion limits","Hava ve gemi hareketi sınırları"]],a:[["Inspect all harnesses and lanyards; withdraw damaged ones","Tüm emniyet kemeri ve bağlantıları kontrol et; hasarlıları ayır","C/O"]]},
+{k:"ppe",g:"work",n:["Personal protective equipment","Kişisel koruyucu donanım (KKD)"],p:[["Correct PPE for each job (helmet, goggles, gloves, shoes)","Her iş için doğru KKD (baret, gözlük, eldiven, ayakkabı)"],["Appropriately sized PPE available for all (MLC A4.3)","Herkes için uygun bedende KKD mevcut (MLC A4.3)"],["Hearing protection in engine room","Makine dairesinde kulak koruyucu"],["Condition and replacement of worn PPE","Yıpranmış KKD'nin durumu ve değişimi"]],a:[["Check PPE stock and order missing sizes","KKD stokunu kontrol et, eksik bedenleri sipariş et","C/O"]]},
+{k:"slips",g:"work",n:["Slips, trips and falls","Kayma, takılma ve düşme"],p:[["Oil / grease spills cleaned immediately","Yağ / gres dökülmeleri hemen temizleniyor"],["Use of handrails on ladders and stairs","Merdivenlerde küpeşte kullanımı"],["Lighting of walkways at night","Gece yürüme yollarının aydınlatması"],["Trip hazards: pipes, hoses, ropes on deck","Takılma tehlikeleri: güvertedeki borular, hortumlar, halatlar"]],a:[["Mark trip hazards with yellow paint","Takılma tehlikelerini sarı boyayla işaretle","C/O"],["Repair defective lights on deck and stairs","Güverte ve merdivenlerdeki arızalı ışıkları onar","CE"]]},
+{k:"manual",g:"work",n:["Manual handling and lifting","Elle taşıma ve kaldırma"],p:[["Correct lifting technique; ask for help","Doğru kaldırma tekniği; yardım iste"],["Provisions and stores loading","Kumanya ve malzeme alımı"],["Use of trolleys and lifting gear","Araba ve kaldırma donanımı kullanımı"]],a:[["Toolbox talk before next provision loading","Bir sonraki kumanya alımından önce iş öncesi toplantı","C/O"]]},
+{k:"tools",g:"work",n:["Hand and power tools","El ve elektrikli aletler"],p:[["Guards fitted on grinders","Taşlama makinelerinde koruyucular takılı"],["Cables and plugs in good condition","Kablo ve fişler iyi durumda"],["Eye protection when chipping and grinding","Raspa ve taşlamada göz koruması"]],a:[["Inspect all power tools and tag defective ones","Tüm elektrikli aletleri kontrol et, arızalıları etiketle","CE"]]},
+{k:"chem",g:"work",n:["Chemicals and SDS","Kimyasallar ve güvenlik bilgi formları (SDS)"],p:[["SDS available for all chemicals on board","Gemideki tüm kimyasallar için SDS mevcut"],["Storage and labelling of chemicals","Kimyasalların depolanması ve etiketlenmesi"],["PPE for handling chemicals","Kimyasal kullanımında KKD"]],a:[["Update chemical inventory and SDS file","Kimyasal envanterini ve SDS dosyasını güncelle","C/O"]]},
+{k:"ptw",g:"work",n:["Permit to work and risk assessment","Çalışma izni ve risk değerlendirmesi"],p:[["Which jobs need a permit","Hangi işler izin gerektirir"],["Toolbox talk before every job","Her işten önce iş öncesi toplantı"],["Stop work authority for every crew member","Her personelin işi durdurma yetkisi"]],a:[["Review RA and permits issued this period","Bu dönem düzenlenen RA ve izinleri gözden geçir","SO"]]},
+{k:"mooring",g:"deck",n:["Mooring operations safety","Palamar operasyonlarında güvenlik"],p:[["Snap-back zones and line condition","Geri tepme bölgeleri ve halat durumu"],["Manning of stations with 8 crew","8 kişilik ekiple istasyonların personeli"],["Winch brake test and maintenance","Vinç fren testi ve bakımı"],["Communication with bridge and tugs","Köprüüstü ve römorkörlerle iletişim"]],a:[["Inspect mooring lines and record condition","Palamar halatlarını incele ve durumunu kaydet","C/O"],["Mark snap-back zones on deck","Güvertede geri tepme bölgelerini işaretle","C/O"]]},
+{k:"cargo",g:"deck",n:["Cargo operations and hatch covers","Yük operasyonları ve ambar kapakları"],p:[["Hatch cover operation and securing","Ambar kapağı çalıştırma ve emniyete alma"],["Cargo hold entry precautions","Ambar giriş önlemleri"],["Dust and cargo-specific hazards (IMSBC)","Toz ve yüke özgü tehlikeler (IMSBC)"],["Loading plan and stability checks","Yükleme planı ve stabilite kontrolleri"]],a:[["Check hatch cover cleats and seals before loading","Yüklemeden önce ambar kapağı kilit ve contalarını kontrol et","C/O"]]},
+{k:"pilot",g:"deck",n:["Pilot transfer arrangements","Pilot transfer düzenleri"],p:[["Pilot ladder inspection and rigging (SOLAS V/23)","Pilot çarmıhı kontrolü ve kurulumu (SOLAS V/23)"],["Lifebuoy and light at pilot station","Pilot istasyonunda can simidi ve ışık"],["Officer in charge and communication","Sorumlu zabit ve iletişim"]],a:[["Check pilot ladder certificate and condition","Pilot çarmıhı sertifikası ve durumunu kontrol et","C/O"]]},
+{k:"heavy_wx",g:"deck",n:["Heavy weather precautions","Ağır hava önlemleri"],p:[["Securing for sea: hatches, stores, loose items","Denize hazırlık: kapaklar, depolar, serbest malzemeler"],["No deck work without Master's permission","Kaptan izni olmadan güverte çalışması yok"],["Lifelines and access to forecastle","Can halatları ve baş kasaraya erişim"]],a:[["Complete heavy weather checklist before departure","Kalkıştan önce ağır hava kontrol listesini tamamla","C/O"]],m:[11,12,1,2]},
+{k:"cold",g:"deck",n:["Cold weather and ice","Soğuk hava ve buzlanma"],p:[["Frost protection of fire lines and deck piping","Yangın hattı ve güverte borularının dondan korunması"],["Ice on deck: slips and access","Güvertede buz: kayma ve erişim"],["Warm clothing and exposure limits","Sıcak giysi ve maruziyet sınırları"]],a:[["Drain exposed water lines and fire hydrants","Açıkta kalan su hatlarını ve yangın musluklarını boşalt","C/O"]],m:[12,1,2]},
+{k:"heat",g:"health",n:["Heat stress","Sıcak stresi"],p:[["Work in hot engine room and tropical climate","Sıcak makine dairesinde ve tropik iklimde çalışma"],["Drinking water and rest breaks","İçme suyu ve molalar"],["Signs of heat exhaustion","Isı bitkinliği belirtileri"]],a:[["Plan heavy work for cooler hours","Ağır işleri serin saatlere planla","C/E"]],m:[6,7,8]},
+{k:"machinery",g:"eng",n:["Machinery and engine room safety","Makine ve makine dairesi güvenliği"],p:[["Unmanned machinery space rounds","İnsansız makine dairesi turları"],["Guards on rotating machinery","Dönen makinelerde koruyucular"],["Fuel and oil leaks, hot surfaces","Yakıt ve yağ kaçakları, sıcak yüzeyler"],["Steering gear and emergency generator tests","Dümen makinesi ve acil jeneratör testleri"]],a:[["Check insulation of hot surfaces near fuel lines","Yakıt hatları yakınındaki sıcak yüzeylerin izolasyonunu kontrol et","CE"]]},
+{k:"electrical",g:"eng",n:["Electrical safety and isolation","Elektrik güvenliği ve izolasyon"],p:[["Lock-out / tag-out procedure","Kilitleme / etiketleme prosedürü"],["Only competent persons work on electrical equipment","Elektrik ekipmanında sadece yetkin kişiler çalışır"],["Battery room safety","Akü odası güvenliği"]],a:[["Check lock-out kit and tags are available","Kilitleme seti ve etiketlerin mevcut olduğunu kontrol et","CE"]]},
+{k:"bunkering",g:"eng",n:["Bunkering and oil transfer","Yakıt alma ve yağ transferi"],p:[["Bunker checklist and communication with barge","Bunker kontrol listesi ve mavnayla iletişim"],["Overflow prevention and soundings","Taşmanın önlenmesi ve iskandiller"],["SOPEP equipment at manifold","Manifoldda SOPEP malzemesi"]],a:[["Review last bunkering and any problems","Son yakıt almayı ve sorunları gözden geçir","CE"]]},
+{k:"nav_watch",g:"nav",n:["Navigational watchkeeping","Seyir vardiyası"],p:[["Lookout and fatigue on watch","Gözcülük ve vardiyada yorgunluk"],["BNWAS always on","Köprüüstü vardiya alarmı (BNWAS) her zaman açık"],["Passage planning and ECDIS","Rota planlama ve ECDIS"],["Master's standing orders","Kaptanın daimi emirleri"]],a:[["All officers read and sign standing orders","Tüm zabitler daimi emirleri okusun ve imzalasın","M"]]},
+{k:"colreg",g:"nav",n:["COLREG and lessons from collisions","COLREG ve çatışma kazalarından dersler"],p:[["Rules 5, 7, 8 (look-out, risk of collision, action)","Kural 5, 7, 8 (gözcülük, çatışma tehlikesi, manevra)"],["Restricted visibility (Rule 19)","Kısıtlı görüş (Kural 19)"],["Use of VHF for collision avoidance","Çatışmadan kaçınmada VHF kullanımı"]],a:[["Share a recent collision case study with officers","Zabitlerle güncel bir çatışma kaza analizini paylaş","M"]]},
+{k:"marpol_garb",g:"env",n:["Garbage management (MARPOL Annex V)","Çöp yönetimi (MARPOL Ek V)"],p:[["Segregation and labelled bins","Ayrıştırma ve etiketli kutular"],["No plastics overboard","Denize plastik atılmaz"],["Garbage Record Book entries","Çöp Kayıt Defteri kayıtları"]],a:[["Check garbage bins and placards","Çöp kutularını ve levhaları kontrol et","CK"]]},
+{k:"marpol_oil",g:"env",n:["Oil pollution prevention (MARPOL Annex I)","Petrol kirliliğinin önlenmesi (MARPOL Ek I)"],p:[["Oily water separator and 15 ppm alarm","Yağlı su seperatörü ve 15 ppm alarmı"],["Oil Record Book entries","Yağ Kayıt Defteri kayıtları"],["Deck scupper plugs during bunkering","Yakıt alırken güverte frengi tapaları"]],a:[["Test OWS 15 ppm alarm","OWS 15 ppm alarmını test et","CE"]]},
+{k:"ballast",g:"env",n:["Ballast water management","Balast suyu yönetimi"],p:[["BWMP and record book","Balast Suyu Yönetim Planı ve kayıt defteri"],["BWTS operation and alarms","BWTS kullanımı ve alarmları"],["Port state requirements","Liman devleti gereklilikleri"]],a:[["Verify ballast records before next port","Bir sonraki limandan önce balast kayıtlarını doğrula","C/O"]]},
+{k:"health",g:"health",n:["Health, hygiene and medical care","Sağlık, hijyen ve tıbbi bakım"],p:[["Galley and provision store hygiene","Kuzine ve kumanya deposu hijyeni"],["Drinking water quality and tank cleaning","İçme suyu kalitesi ve tank temizliği"],["Medical chest and first aid training","Tıbbi ecza dolabı ve ilk yardım eğitimi"],["Pest control","Haşere kontrolü"]],a:[["Weekly accommodation and galley hygiene inspection","Haftalık yaşam mahalli ve kuzine hijyen kontrolü","M"]]},
+{k:"fatigue",g:"health",n:["Fatigue and hours of rest (MLC / STCW)","Yorgunluk ve dinlenme saatleri (MLC / STCW)"],p:[["Minimum 10 hours rest in 24 h and 77 h in 7 days","24 saatte en az 10, 7 günde en az 77 saat dinlenme"],["Records signed by each crew member","Kayıtlar her personel tarafından imzalanıyor"],["Port calls and drills affecting rest","Liman ziyaretleri ve talimlerin dinlenmeye etkisi"]],a:[["Check rest hour records for non-compliance","Dinlenme saati kayıtlarını uygunsuzluk için kontrol et","M"]]},
+{k:"drug",g:"health",n:["Drug and alcohol policy","Uyuşturucu ve alkol politikası"],p:[["Company drug and alcohol policy","Şirket uyuşturucu ve alkol politikası"],["Unannounced testing","Habersiz testler"],["Effects of medicines on watchkeeping","İlaçların vardiyaya etkisi"]],a:[["Read the policy to all crew","Politikayı tüm personele oku","M"]]},
+{k:"wellbeing",g:"health",n:["Mental health and wellbeing","Ruh sağlığı ve iyi olma hali"],p:[["Recognising stress and isolation","Stres ve yalnızlığı fark etme"],["Communication with family; internet access","Aileyle iletişim; internet erişimi"],["Recreation on board","Gemide boş zaman etkinlikleri"],["Who to talk to; welfare helplines","Kiminle konuşulabilir; refah yardım hatları"]],a:[["Post welfare helpline numbers in mess room","Refah yardım hattı numaralarını yemek salonuna as","M"]]},
+{k:"harass",g:"health",n:["Bullying, harassment and respect on board","Gemide zorbalık, taciz ve saygı"],p:[["Zero tolerance for harassment and bullying","Taciz ve zorbalığa sıfır tolerans"],["How to report concerns (on-board complaint procedure)","Endişelerin nasıl bildirileceği (gemide şikayet prosedürü)"],["Respect between ranks and nationalities","Rütbeler ve milletler arasında saygı"]],a:[["Remind crew of the complaint procedure (MLC 5.1.5)","Personele şikayet prosedürünü hatırlat (MLC 5.1.5)","M"]]},
+{k:"food",g:"health",n:["Food, catering and accommodation (MLC 3.1 / 3.2)","Yiyecek, yemek hizmeti ve yaşam mahalli (MLC 3.1 / 3.2)"],p:[["Food quality, variety and quantity","Yiyecek kalitesi, çeşitliliği ve miktarı"],["Cook's hygiene and certificates","Aşçının hijyeni ve sertifikaları"],["Accommodation cleanliness and noise","Yaşam mahalli temizliği ve gürültü"]],a:[["Discuss menu suggestions from crew","Personelin menü önerilerini görüş","CK"]]},
+{k:"isps",g:"sec",n:["Ship security (ISPS)","Gemi güvenliği (ISPS)"],p:[["Security level and gangway watch","Güvenlik seviyesi ve iskele başı nöbeti"],["Stowaways and search of the ship","Kaçak yolcu ve gemi araması"],["Restricted areas and access control","Kısıtlı alanlar ve erişim kontrolü"]],a:[["Search the ship before departure","Kalkıştan önce gemiyi ara","C/O"]]},
+{k:"cyber",g:"sec",n:["Cyber security","Siber güvenlik"],p:[["USB sticks on bridge and ECDIS","Köprüüstü ve ECDIS'te USB bellekler"],["Phishing e-mails and passwords","Oltalama e-postaları ve şifreler"],["Personal devices on ship's network","Gemi ağındaki kişisel cihazlar"]],a:[["Remind crew not to use personal USB on ship's PCs","Gemi bilgisayarlarında kişisel USB kullanılmamasını hatırlat","M"]]},
+{k:"near_miss",g:"sms",n:["Near-miss reporting culture","Ramak kala raporlama kültürü"],p:[["What is a near-miss; examples from this period","Ramak kala nedir; bu dönemden örnekler"],["No-blame reporting","Suçlamasız raporlama"],["Feedback on reports sent","Gönderilen raporlara geri bildirim"]],a:[["Each department to submit at least one near-miss report","Her bölüm en az bir ramak kala raporu göndersin","SO"]]},
+{k:"sms_review",g:"sms",n:["SMS procedures and company circulars","EYS prosedürleri ve şirket sirkülerleri"],p:[["New circulars / fleet alerts received","Gelen yeni sirküler / filo uyarıları"],["Lessons learned from fleet incidents","Filo kazalarından alınan dersler"],["Suggestions to improve procedures","Prosedürlerin iyileştirilmesi için öneriler"]],a:[["Crew to read and sign new circulars","Personel yeni sirkülerleri okuyup imzalasın","M"]]},
+{k:"psc",g:"sms",n:["PSC and inspection readiness","Liman devleti kontrolü ve denetime hazırlık"],p:[["Common PSC deficiencies (fire doors, LSA, records)","Sık görülen PSC eksiklikleri (yangın kapıları, can kurtarma, kayıtlar)"],["Concentrated Inspection Campaign of the year","Yılın yoğunlaştırılmış denetim kampanyası (CIC)"],["Certificates and records up to date","Sertifika ve kayıtlar güncel"]],a:[["Carry out internal PSC pre-check","Gemi içi PSC ön kontrolü yap","M"]],m:[9,10,11]},
+{k:"familiar",g:"sms",n:["Familiarisation of new crew","Yeni personelin tanıtım eğitimi"],p:[["Safety familiarisation within 24 hours of joining","Katılıştan sonra 24 saat içinde güvenlik tanıtımı"],["Job-specific familiarisation","Göreve özel tanıtım"],["Mentoring new crew","Yeni personele rehberlik"]],a:[["Complete and sign familiarisation checklists","Tanıtım kontrol listelerini tamamla ve imzala","SO"]]}
+];
+/* rank-ish people used for actions and roles (Cemile: 8 crew) */
+const MT_CREW=[["MS","Master","Kaptan"],["C/O","Chief Officer","1. Zabit"],["2/O","2nd Officer","2. Zabit"],["CE","Chief Engineer","Başmühendis"],["OL","Oiler","Yağcı"],["AB1","AB-1","AB-1"],["AB2","AB-2","AB-2"],["CK","Cook","Aşçı"]];
+const MT_WHO={M:"MS",SO:"C/O","C/O":"C/O","2/O":"2/O",CE:"CE",CK:"CK"};
+
+/* ---------- Safety committee meeting (MLC A4.3 / ISM) ---------- */
+const MST=[["done","Tamamlandı","Completed"],["ongoing","Devam ediyor","In progress"],["open","Yapılmadı – devredildi","Not done – carried forward"]];
+const crewN=k=>{const c=MT_CREW.find(x=>x[0]===k);return c?[c[1],c[2]]:[k,k]};
+const addDays=(s,n)=>{const d=parse(s)||today();d.setDate(d.getDate()+n);return iso(d)};
+function meets(){return (S.meet||[]).filter(m=>!m.del).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0)}
+function mNo(date){const d=parse(date)||today();const same=meets().filter(m=>m.date.slice(0,7)===iso(d).slice(0,7)&&(!mv||m.id!==mv.id)).length;return `SCM-${d.getFullYear()}-${pad(d.getMonth()+1)}${same?"-"+(same+1):""}`}
+function newMeeting(){const last=meets().slice(-1)[0],d=iso(today());
+  return {id:"m"+Date.now(),date:d,time:"10:00",place:"Officers' mess / Zabitan salonu",
+    roles:last?{...last.roles}:{chair:"MS",so:"C/O",rep:"AB1",sec:"2/O"},
+    att:Object.fromEntries(MT_CREW.map(c=>[c[0],true])),absent:"",guests:"",
+    review:{},inc:"",nc:"",drills:"",circ:"",topics:[],crew:"",aob:"",next:addDays(d,30)}}
+let mv=null;
+try{const d=store.get("pms_mdraft");if(d)mv=JSON.parse(d)}catch(e){}
+const saveDraft=()=>store.set("pms_mdraft",JSON.stringify(mv));
+/* open actions from earlier meetings, with their latest status */
+function openActions(m){const before=meets().filter(x=>x.id!==m.id&&x.date<=m.date),st={},list=[];
+  before.forEach(x=>{(x.topics||[]).forEach(t=>(t.acts||[]).forEach(a=>{if(a.on){list.push({...a,from:x.no||x.date,k:t.k,date:x.date});st[a.id]="open"}}));
+    Object.entries(x.review||{}).forEach(([id,r])=>{if(st[id]!==undefined)st[id]=r.st})});
+  return list.filter(a=>st[a.id]!=="done").map(a=>({...a,last:st[a.id]}))}
+function lastDiscussed(k,m){let d=null;meets().forEach(x=>{if(x.id!==m.id&&x.date<m.date&&(x.topics||[]).some(t=>t.k===k))d=x.date});return d}
+function topicTag(k,m){const t=MT.find(x=>x.k===k),d=lastDiscussed(k,m),mon=(parse(m.date)||today()).getMonth()+1;
+  if(d){const days=Math.round((parse(m.date)-parse(d))/864e5);return {txt:"Son: "+fmt(d),recent:days<90,old:days>=365}}
+  return {txt:t.m&&t.m.includes(mon)?"Bu ay önerilen":"Henüz görüşülmedi",recent:false,old:true,season:!!(t.m&&t.m.includes(mon))}}
+function suggested(m){const mon=(parse(m.date)||today()).getMonth()+1;
+  return MT.filter(t=>!m.topics.some(x=>x.k===t.k)).map(t=>{const d=lastDiscussed(t.k,m),age=d?(parse(m.date)-parse(d))/864e5:9999,season=t.m&&t.m.includes(mon);return {t,score:(season?2000:0)+Math.min(age,1500)}})
+    .filter(x=>x.score>=365).sort((a,b)=>b.score-a.score).slice(0,6).map(x=>x.t)}
+function addTopic(k){const t=MT.find(x=>x.k===k);if(!t||mv.topics.some(x=>x.k===k))return;
+  mv.topics.push({k,pts:t.p.map((_,i)=>i),acts:t.a.map((a,i)=>({id:"a"+Date.now()+"_"+i,t:[a[0],a[1]],who:a[2]==="SO"?mv.roles.so:(MT_WHO[a[2]]||"C/O"),due:addDays(mv.date,30),on:i===0})),note:""})}
+const selCrew=(id,v,attr)=>`<select ${attr||""} id="${id}">${MT_CREW.map(c=>`<option value="${c[0]}"${c[0]===v?" selected":""}>${c[2]}</option>`).join("")}</select>`;
+function renderMeet(){if(!mv){mv=newMeeting();mv.no=mNo(mv.date);saveDraft()}
+  const m=mv,prev=meets().filter(x=>x.id!==m.id&&x.date<=m.date).slice(-1)[0],oa=openActions(m),sug=suggested(m),saved=(S.meet||[]).some(x=>x.id===m.id&&!x.del);
+  const hist=meets().slice().reverse();
+  $("meetPart").innerHTML=`
+  <div class="raform">
+    <div class="mhead"><div><div class="sec">${saved?"Kayıtlı toplantı · düzenleniyor":"Yeni toplantı (taslak)"}</div><b class="mno">${esc(m.no||"")}</b></div>
+      <button class="btn g" id="m_new" type="button">Yeni toplantı</button></div>
+    <div class="row2"><label class="lbl">Tarih<input type="date" id="m_date" value="${esc(m.date)}"></label><label class="lbl">Saat<input type="time" id="m_time" value="${esc(m.time)}"></label></div>
+    <label class="lbl">Yer<input id="m_place" value="${esc(m.place)}"></label>
+    <div class="row2"><label class="lbl">Başkan<select id="m_chair">${MT_CREW.map(c=>`<option value="${c[0]}"${c[0]===m.roles.chair?" selected":""}>${c[2]}</option>`).join("")}</select></label>
+    <label class="lbl">Emniyet zabiti<select id="m_so">${MT_CREW.map(c=>`<option value="${c[0]}"${c[0]===m.roles.so?" selected":""}>${c[2]}</option>`).join("")}</select></label>
+    <label class="lbl">Personel temsilcisi<select id="m_rep">${MT_CREW.map(c=>`<option value="${c[0]}"${c[0]===m.roles.rep?" selected":""}>${c[2]}</option>`).join("")}</select></label>
+    <label class="lbl">Sekreter<select id="m_sec">${MT_CREW.map(c=>`<option value="${c[0]}"${c[0]===m.roles.sec?" selected":""}>${c[2]}</option>`).join("")}</select></label></div>
+    <div class="sec">Katılımcılar</div>
+    <div class="attl">${MT_CREW.map(c=>`<label class="att"><input type="checkbox" data-att="${c[0]}"${m.att[c[0]]?" checked":""}>${c[2]}</label>`).join("")}</div>
+    ${MT_CREW.some(c=>!m.att[c[0]])?`<label class="lbl">Katılmayanların nedeni (vardiya, liman işi vb.)<input id="m_absent" value="${esc(m.absent)}"></label>`:""}
+    <label class="lbl">Diğer katılımcılar (isteğe bağlı)<input id="m_guests" value="${esc(m.guests)}" placeholder="Örn: Süperintendent"></label>
+  </div>
+
+  <div class="raform"><div class="sec">1 · Önceki toplantı ve açık aksiyonlar</div>
+    <p class="note">${prev?`Önceki toplantı: <b>${esc(prev.no||"")}</b> · ${fmt(prev.date)} · ${(prev.topics||[]).map(t=>esc((MT.find(x=>x.k===t.k)||{n:["",t.k]}).n[1])).join(", ")||"konu yok"}`:"Kayıtlı önceki toplantı yok. Bu ilk toplantı olarak kaydedilecek."}</p>
+    ${oa.length?`<div class="hzl">${oa.map(a=>{const r=m.review[a.id]||{st:"ongoing",note:""};return `<div class="hz"><div class="hzt"><span>${esc(a.t[1])}<small>${esc(a.t[0])} · ${esc(crewN(a.who)[1])} · son tarih ${fmt(a.due)} · ${esc(a.from)}${a.last==="ongoing"?" · daha önce: devam ediyor":""}</small></span></div>
+      <div class="hzr2"><select data-rv="${a.id}">${MST.map(s=>`<option value="${s[0]}"${s[0]===r.st?" selected":""}>${s[1]}</option>`).join("")}</select><input data-rn="${a.id}" value="${esc(r.note)}" placeholder="Not (isteğe bağlı)"></div></div>`}).join("")}</div>`:prev?`<p class="note">Önceki toplantılardan açık aksiyon yok.</p>`:""}
+  </div>
+
+  <div class="raform"><div class="sec">2–5 · Dönem içindeki olaylar</div>
+    ${[["inc","Kaza, olay ve ramak kala","Rapor edilen yok"],["nc","Uygunsuzluklar, denetimler, PSC","Yok"],["drills","Yapılan talim ve eğitimler","Talim programına göre yapıldı"],["circ","Şirket sirkülerleri / filo uyarıları","Yeni sirküler yok"]].map(([k,l,q])=>`<label class="lbl">${l}<textarea id="m_${k}" placeholder="Boş bırakılırsa: ${q}">${esc(m[k])}</textarea></label>`).join("")}
+  </div>
+
+  <div class="raform"><div class="sec">6 · Ayın konuları · ${m.topics.length} seçili</div>
+    ${sug.length?`<p class="note">Önerilen (mevsim / uzun süredir görüşülmeyen):</p><div class="chipr">${sug.map(t=>`<button type="button" class="tchip sug" data-add="${t.k}">+ ${esc(t.n[1])}</button>`).join("")}</div>`:""}
+    <details class="tpick"><summary>Tüm konular (${MT.length})</summary>
+      ${Object.entries(MT_GROUPS).map(([g,gn])=>`<div class="tg"><div class="tgn">${esc(gn[1])}</div><div class="chipr">${MT.filter(t=>t.g===g).map(t=>{const tag=topicTag(t.k,m),on=m.topics.some(x=>x.k===t.k);return `<button type="button" class="tchip${on?" on":""}${tag.recent?" recent":""}" data-${on?"del":"add"}="${t.k}">${on?"✓ ":""}${esc(t.n[1])}<small>${esc(tag.txt)}</small></button>`}).join("")}</div></div>`).join("")}
+    </details>
+    ${m.topics.map((x,ti)=>{const t=MT.find(y=>y.k===x.k);return `<div class="topic"><div class="tph"><b>${esc(t.n[1])}</b><span>${esc(t.n[0])}</span><button type="button" class="tdel" data-del="${x.k}" aria-label="Konuyu çıkar">Çıkar</button></div>
+      <div class="tgn">Görüşülen maddeler</div>${t.p.map((p,i)=>`<label class="att wide"><input type="checkbox" data-pt="${ti}:${i}"${x.pts.includes(i)?" checked":""}>${esc(p[1])}</label>`).join("")}
+      <div class="tgn">Aksiyonlar (seçilenler sonraki toplantıda takip edilir)</div>
+      ${x.acts.map((a,ai)=>`<div class="act${a.on?"":" off"}"><label class="att wide"><input type="checkbox" data-ao="${ti}:${ai}"${a.on?" checked":""}>${esc(a.t[1])}</label>${a.on?`<div class="hzr2"><select data-aw="${ti}:${ai}">${MT_CREW.map(c=>`<option value="${c[0]}"${c[0]===a.who?" selected":""}>${c[2]}</option>`).join("")}</select><input type="date" data-ad="${ti}:${ai}" value="${esc(a.due)}"></div>`:""}</div>`).join("")}
+      <div class="hzr2"><input data-anew="${ti}" placeholder="Kendi aksiyonunu yaz"><button type="button" class="btn g" data-aadd="${ti}">Ekle</button></div>
+      <label class="lbl">Konuyla ilgili not<input data-tn="${ti}" value="${esc(x.note)}"></label></div>`}).join("")}
+  </div>
+
+  <div class="raform"><div class="sec">7–8 · Personel ve diğer</div>
+    <label class="lbl">Personel önerileri, sağlık ve refah konuları<textarea id="m_crew" placeholder="Boş bırakılırsa: Öneri / şikayet yok">${esc(m.crew)}</textarea></label>
+    <label class="lbl">Diğer konular<textarea id="m_aob" placeholder="Boş bırakılırsa: Yok">${esc(m.aob)}</textarea></label>
+    <label class="lbl">Sonraki toplantı tarihi<input type="date" id="m_next" value="${esc(m.next)}"></label>
+  </div>
+
+  <div class="raform"><div class="sec">Tutanak önizleme</div>
+    <pre class="report" id="mRep"></pre>
+    <div class="btnrow"><button class="btn o" id="m_save" type="button">${saved?"Değişiklikleri kaydet":"Toplantıyı kaydet"}</button><button class="btn g" id="m_dl" type="button">Word olarak indir</button><button class="btn g" id="m_cp" type="button">Metni kopyala</button></div>
+    <p class="note">Kaydedilen toplantılar bir sonraki ayda "Önceki toplantı" olarak gelir; aksiyonlar tamamlanana kadar takip edilir. Bulut eşitlemesi açıksa toplantılar da eşitlenir.</p>
+  </div>
+
+  ${hist.length?`<div class="raform"><div class="sec">Geçmiş toplantılar · ${hist.length}</div>${hist.map(h=>`<div class="hrow"><span><b>${esc(h.no||"")}</b> · ${fmt(h.date)}<small>${(h.topics||[]).map(t=>esc((MT.find(x=>x.k===t.k)||{n:["",t.k]}).n[1])).join(", ")}</small></span><button type="button" class="btn g" data-open="${h.id}">Aç</button></div>`).join("")}</div>`:""}`;
+  $("mRep").textContent=buildMinutes(m)}
+function rnameEN(k){return crewN(k)[0]}function rnameTR(k){return crewN(k)[1]}
+function buildMinutes(m){const o=[],bar="—".repeat(28),two=(a,b)=>a===b?a:a+" / "+b,oa=openActions(m);
+  const present=MT_CREW.filter(c=>m.att[c[0]]),absent=MT_CREW.filter(c=>!m.att[c[0]]);
+  o.push("SAFETY COMMITTEE MEETING MINUTES / GÜVENLİK KOMİTESİ TOPLANTI TUTANAĞI");
+  o.push(`Vessel/Gemi: ${S.ship||"__________"}    Meeting No / Toplantı No: ${m.no||""}`);
+  o.push(`Date/Tarih: ${fmt(m.date)}    Time/Saat: ${m.time||""}    Place/Yer: ${m.place||""}`);
+  o.push(`Chairman / Başkan: ${rnameEN(m.roles.chair)} / ${rnameTR(m.roles.chair)}   Safety Officer / Emniyet Zabiti: ${rnameEN(m.roles.so)} / ${rnameTR(m.roles.so)}`);
+  o.push(`Crew safety representative / Personel temsilcisi: ${rnameEN(m.roles.rep)} / ${rnameTR(m.roles.rep)}   Secretary / Sekreter: ${rnameEN(m.roles.sec)} / ${rnameTR(m.roles.sec)}`);
+  o.push(`Present / Katılanlar (${present.length}/${MT_CREW.length}): ${present.map(c=>c[1]).join(", ")}`);
+  if(absent.length)o.push(`Absent / Katılmayanlar: ${absent.map(c=>c[1]).join(", ")}${m.absent?" – "+m.absent:""}`);
+  if(m.guests)o.push(`Others / Diğer katılımcılar: ${m.guests}`);
+  o.push(bar);
+  const prev=meets().filter(x=>x.id!==m.id&&x.date<=m.date).slice(-1)[0];
+  o.push("1. Review of previous minutes and actions / Önceki tutanak ve aksiyonların gözden geçirilmesi");
+  o.push(prev?`   Previous meeting / Önceki toplantı: ${prev.no||""} (${fmt(prev.date)}) – minutes read and accepted / tutanak okundu ve kabul edildi.`:"   First meeting recorded in this system / Bu sistemde kayıtlı ilk toplantı.");
+  if(oa.length)oa.forEach((a,i)=>{const r=m.review[a.id]||{st:"ongoing",note:""},s=MST.find(x=>x[0]===r.st);o.push(`   ${i+1}) ${two(a.t[0],a.t[1])} – ${rnameEN(a.who)} – ${s[2]} / ${s[1]}${r.note?" – "+r.note:""}`)});
+  else if(prev)o.push("   No open actions / Açık aksiyon yok.");
+  const txt=(v,en,tr)=>v&&v.trim()?v.trim():en+" / "+tr;
+  o.push("2. Accidents, incidents and near-misses / Kaza, olay ve ramak kalalar");o.push("   "+txt(m.inc,"None reported","Rapor edilen yok"));
+  o.push("3. Non-conformities, inspections and audits / Uygunsuzluklar, denetimler");o.push("   "+txt(m.nc,"None","Yok"));
+  o.push("4. Drills and training / Talim ve eğitimler");o.push("   "+txt(m.drills,"Carried out as per drill programme","Talim programına göre yapıldı"));
+  o.push("5. Company circulars and lessons learned / Şirket sirkülerleri ve alınan dersler");o.push("   "+txt(m.circ,"No new circulars","Yeni sirküler yok"));
+  o.push("6. Topics discussed / Görüşülen konular");
+  if(!m.topics.length)o.push("   –");
+  m.topics.forEach((x,ti)=>{const t=MT.find(y=>y.k===x.k);o.push(`   6.${ti+1} ${t.n[0]} / ${t.n[1]}`);
+    x.pts.forEach(i=>o.push(`      - ${t.p[i][0]} / ${t.p[i][1]}`));
+    if(x.note)o.push(`      Note / Not: ${x.note}`);
+    const acts=x.acts.filter(a=>a.on);acts.forEach(a=>o.push(`      ACTION / AKSİYON: ${two(a.t[0],a.t[1])} – ${rnameEN(a.who)} / ${rnameTR(a.who)} – due / son tarih ${fmt(a.due)}`))});
+  o.push("7. Crew suggestions, health and welfare / Personel önerileri, sağlık ve refah");o.push("   "+txt(m.crew,"No suggestions or complaints","Öneri / şikayet yok"));
+  o.push("8. Any other business / Diğer konular");o.push("   "+txt(m.aob,"None","Yok"));
+  o.push(`Next meeting / Sonraki toplantı: ${fmt(m.next)}`);
+  o.push(bar);
+  o.push("Minutes posted on the notice board and copy sent to the Company. / Tutanak ilan panosuna asıldı ve bir kopyası şirkete gönderildi.");
+  o.push("");
+  o.push(`Chairman (${rnameEN(m.roles.chair)}) / Başkan: ______________`);
+  o.push(`Safety Officer (${rnameEN(m.roles.so)}) / Emniyet Zabiti: ______________`);
+  o.push(`Crew representative (${rnameEN(m.roles.rep)}) / Personel temsilcisi: ______________`);
+  o.push(`Secretary (${rnameEN(m.roles.sec)}) / Sekreter: ______________`);
+  return o.join("\n")}
+function meetSave(){openActions(mv).forEach(a=>{if(!mv.review[a.id])mv.review[a.id]={st:"ongoing",note:""}});const m=JSON.parse(JSON.stringify(mv));m.u=Date.now();S.meet=(S.meet||[]).filter(x=>x.id!==m.id);S.meet.push(m);save();saveDraft();toast("Toplantı kaydedildi: "+m.no);renderMeet()}
+async function meetWord(m){try{toast("Word dosyası hazırlanıyor…");const JSZip=await loadJSZip();const zip=new JSZip();
+  const lines=buildMinutes(m).split("\n"),P=(t,b)=>`<w:p><w:pPr><w:spacing w:after="60"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>${b?"<w:b/>":""}<w:sz w:val="${b?22:19}"/></w:rPr><w:t xml:space="preserve">${xesc(t)}</w:t></w:r></w:p>`;
+  const body=lines.map((l,i)=>i===0?P(l,true):/^\d\. /.test(l)?P(l,true):l.startsWith("—")?"":P(l,false)).join("");
+  zip.file("[Content_Types].xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+  zip.file("_rels/.rels",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+  zip.file("word/document.xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+body+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1000" w:right="1000" w:bottom="1000" w:left="1000" w:header="500" w:footer="500" w:gutter="0"/></w:sectPr></w:body></w:document>');
+  const blob=await zip.generateAsync({type:"blob",mimeType:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
+  const name="Safety_Meeting_"+(m.no||m.date)+".docx",a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast("İndirildi: "+name)}
+  catch(e){toast(e.message==="jszip"?"Word indirme yüklü uygulamada çalışır":"Word dosyası oluşturulamadı")}}
+const mp=()=>$("meetPart");
+mp().addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+  if(t.id==="m_new"){mv=newMeeting();mv.no=mNo(mv.date);saveDraft();renderMeet();return}
+  if(t.id==="m_save"){meetSave();return}
+  if(t.id==="m_cp"){copyText(buildMinutes(mv),"Toplantı tutanağı");return}
+  if(t.id==="m_dl"){meetWord(mv);return}
+  if(d.add){addTopic(d.add);saveDraft();renderMeet();return}
+  if(d.del){mv.topics=mv.topics.filter(x=>x.k!==d.del);saveDraft();renderMeet();return}
+  if(d.aadd!==undefined){const ti=+d.aadd,inp=mp().querySelector(`[data-anew="${ti}"]`),v=(inp&&inp.value||"").trim();if(!v){toast("Önce aksiyonu yaz");return}
+    mv.topics[ti].acts.push({id:"a"+Date.now(),t:[v,v],who:"C/O",due:addDays(mv.date,30),on:true});saveDraft();renderMeet();return}
+  if(d.open){const h=(S.meet||[]).find(x=>x.id===d.open);if(h){mv=JSON.parse(JSON.stringify(h));saveDraft();renderMeet();window.scrollTo(0,0)}return}});
+mp().addEventListener("change",e=>{const t=e.target,d=t.dataset,ids={m_chair:"chair",m_so:"so",m_rep:"rep",m_sec:"sec"};
+  if(ids[t.id])mv.roles[ids[t.id]]=t.value;
+  else if(t.id==="m_date"){mv.date=t.value||iso(today());if(!(S.meet||[]).some(x=>x.id===mv.id))mv.no=mNo(mv.date);mv.next=addDays(mv.date,30)}
+  else if(d.att){mv.att[d.att]=t.checked}
+  else if(d.rv){(mv.review[d.rv]=mv.review[d.rv]||{st:"ongoing",note:""}).st=t.value}
+  else if(d.pt){const [ti,i]=d.pt.split(":").map(Number),x=mv.topics[ti];x.pts=t.checked?[...new Set([...x.pts,i])].sort((a,b)=>a-b):x.pts.filter(v=>v!==i)}
+  else if(d.ao){const [ti,ai]=d.ao.split(":").map(Number);mv.topics[ti].acts[ai].on=t.checked}
+  else if(d.aw){const [ti,ai]=d.aw.split(":").map(Number);mv.topics[ti].acts[ai].who=t.value}
+  else if(d.ad){const [ti,ai]=d.ad.split(":").map(Number);mv.topics[ti].acts[ai].due=t.value}
+  else return;
+  saveDraft();renderMeet()});
+mp().addEventListener("input",e=>{const t=e.target,d=t.dataset,m={m_time:"time",m_place:"place",m_absent:"absent",m_guests:"guests",m_inc:"inc",m_nc:"nc",m_drills:"drills",m_circ:"circ",m_crew:"crew",m_aob:"aob",m_next:"next"};
+  if(m[t.id])mv[m[t.id]]=t.value;
+  else if(d.rn){(mv.review[d.rn]=mv.review[d.rn]||{st:"ongoing",note:""}).note=t.value}
+  else if(d.tn!==undefined){mv.topics[+d.tn].note=t.value}
+  else return;
+  saveDraft();$("mRep").textContent=buildMinutes(mv)});
+
+let mode="pms";try{const x=store.get("pms_mode");if(x==="ra"||x==="meet")mode=x}catch(e){}
+function setMode(m){if(!["pms","ra","meet"].includes(m))m="pms";mode=m;store.set("pms_mode",m);$("pmsPart").hidden=m!=="pms";$("raPart").hidden=m!=="ra";$("meetPart").hidden=m!=="meet";
   document.querySelectorAll("#modes [data-m]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===m)));
-  $("h1t").textContent=m==="ra"?"Risk Değerlendirmesi":"Planlı Bakım";if(m==="ra")renderRA()}
+  $("h1t").textContent=m==="ra"?"Risk Değerlendirmesi":m==="meet"?"Güvenlik Toplantısı":"Planlı Bakım";if(m==="ra")renderRA();if(m==="meet")renderMeet()}
 $("modes").onclick=e=>{const b=e.target.closest("[data-m]");if(b)setMode(b.dataset.m)};
 setMode(mode);
 
